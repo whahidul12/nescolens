@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NescoLens Glassmorphism Theme Demo</title>
+    <link rel="stylesheet" href="src/styles.css">
+    <style>
+        body {
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        
+        .demo-grid {
+            display: grid;
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .demo-section {
+            margin-bottom: 3rem;
+        }
+        
+        .color-swatches {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .swatch {
+            height: 100px;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .theme-toggle {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <button class="btn-primary theme-toggle" onclick="toggleTheme()">
+        Toggle Theme
+    </button>
+
+    <div class="demo-grid">
+        <div class="demo-section">
+            <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">NescoLens Glassmorphism Theme</h1>
+            <p style="font-size: 1.125rem; color: var(--muted-foreground);">
+                Modern UI redesign with purple, yellow, and light blue accents
+            </p>
+        </div>
+
+        <div class="demo-section">
+            <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">Glassmorphism Cards</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <h3 style="margin-top: 0;">Standard Glass Card</h3>
+                    <p>Frosted glass effect with backdrop blur, semi-transparent background, and subtle shadow.</p>
+                </div>
+
+                <div class="glass-card-elevated" style="padding: 1.5rem;">
+                    <h3 style="margin-top: 0;">Elevated Glass Card</h3>
+                    <p>Enhanced shadow and prominence for primary widgets and focal points.</p>
+                </div>
+
+                <div class="glass-card-flat" style="padding: 1.5rem;">
+                    <h3 style="margin-top: 0;">Flat Glass Card</h3>
+                    <p>Subtle variant with minimal shadow for secondary elements and backgrounds.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">Accent Colors</h2>
+            
+            <div class="color-swatches">
+                <div class="swatch" style="background: var(--accent-primary); color: white;">
+                    Purple Primary<br>#B4A5E8
+                </div>
+                <div class="swatch" style="background: var(--accent-secondary); color: var(--foreground);">
+                    Yellow Secondary<br>#F4D160
+                </div>
+                <div class="swatch" style="background: var(--accent-tertiary); color: var(--foreground);">
+                    Light Blue Tertiary<br>#89D4F5
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">Chart Colors</h2>
+            
+            <div class="color-swatches">
+                <div class="swatch" style="background: var(--chart-1); color: white;">
+                    Chart 1<br>Purple
+                </div>
+                <div class="swatch" style="background: var(--chart-2); color: var(--foreground);">
+                    Chart 2<br>Yellow
+                </div>
+                <div class="swatch" style="background: var(--chart-3); color: var(--foreground);">
+                    Chart 3<br>Light Blue
+                </div>
+                <div class="swatch" style="background: var(--chart-4); color: white;">
+                    Chart 4<br>Pink-Purple
+                </div>
+                <div class="swatch" style="background: var(--chart-5); color: white;">
+                    Chart 5<br>Teal-Blue
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">Gradient Backgrounds</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                <div class="gradient-purple" style="padding: 2rem; border-radius: 1rem; color: white;">
+                    <h3 style="margin-top: 0;">Purple Gradient</h3>
+                    <p>Elegant purple tones for primary actions</p>
+                </div>
+
+                <div class="gradient-yellow" style="padding: 2rem; border-radius: 1rem; color: var(--foreground);">
+                    <h3 style="margin-top: 0;">Yellow Gradient</h3>
+                    <p>Warm and energetic yellow tones</p>
+                </div>
+
+                <div class="gradient-blue" style="padding: 2rem; border-radius: 1rem; color: white;">
+                    <h3 style="margin-top: 0;">Blue Gradient</h3>
+                    <p>Cool and calming light blue tones</p>
+                </div>
+
+                <div class="gradient-multi" style="padding: 2rem; border-radius: 1rem; color: white;">
+                    <h3 style="margin-top: 0;">Multi-Color Gradient</h3>
+                    <p>Purple → Blue → Yellow spectrum</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">Button Variants</h2>
+            
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button class="btn-primary">Primary Button</button>
+                <button class="btn-secondary">Secondary Button</button>
+                <button class="btn-primary" disabled style="opacity: 0.5; cursor: not-allowed;">Disabled</button>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">Semantic Colors</h2>
+            
+            <div class="color-swatches">
+                <div class="swatch" style="background: var(--success); color: white;">
+                    Success<br>Green
+                </div>
+                <div class="swatch" style="background: var(--warning); color: var(--foreground);">
+                    Warning<br>Orange-Yellow
+                </div>
+                <div class="swatch" style="background: var(--destructive); color: white;">
+                    Destructive<br>Red
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section glass-card" style="padding: 2rem;">
+            <h2 style="font-size: 1.75rem; margin-top: 0;">Typography Scale</h2>
+            <div style="display: grid; gap: 1rem;">
+                <div>
+                    <div style="font-size: 2.25rem; font-weight: 700;">Heading 1 (36px)</div>
+                    <div style="color: var(--muted-foreground); font-size: 0.875rem;">font-size: 2.25rem, font-weight: 700</div>
+                </div>
+                <div>
+                    <div style="font-size: 1.875rem; font-weight: 600;">Heading 2 (30px)</div>
+                    <div style="color: var(--muted-foreground); font-size: 0.875rem;">font-size: 1.875rem, font-weight: 600</div>
+                </div>
+                <div>
+                    <div style="font-size: 1.5rem; font-weight: 600;">Heading 3 (24px)</div>
+                    <div style="color: var(--muted-foreground); font-size: 0.875rem;">font-size: 1.5rem, font-weight: 600</div>
+                </div>
+                <div>
+                    <div style="font-size: 1rem;">Body Text (16px)</div>
+                    <div style="color: var(--muted-foreground); font-size: 0.875rem;">font-size: 1rem, line-height: 1.5</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.875rem; color: var(--muted-foreground);">Small Text (14px)</div>
+                    <div style="color: var(--muted-foreground); font-size: 0.875rem;">font-size: 0.875rem</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2 style="font-size: 1.75rem; margin-bottom: 1rem;">Spacing Scale (4px base)</h2>
+            <div class="glass-card" style="padding: 1.5rem;">
+                <div style="display: grid; gap: 0.5rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 4px; height: 24px; background: var(--accent-primary);"></div>
+                        <span>4px (xs)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 8px; height: 24px; background: var(--accent-primary);"></div>
+                        <span>8px (sm)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 12px; height: 24px; background: var(--accent-primary);"></div>
+                        <span>12px (md)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 16px; height: 24px; background: var(--accent-primary);"></div>
+                        <span>16px (lg)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 24px; height: 24px; background: var(--accent-primary);"></div>
+                        <span>24px (xl)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 32px; height: 24px; background: var(--accent-primary);"></div>
+                        <span>32px (2xl)</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 48px; height: 24px; background: var(--accent-primary);"></div>
+                        <span>48px (3xl)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+            } else {
+                html.classList.add('dark');
+            }
+        }
+
+        // Set initial theme based on system preference
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+</body>
+</html>
