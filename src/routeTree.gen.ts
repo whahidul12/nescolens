@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
 import { Route as ConsumptionRouteImport } from './routes/consumption'
+import { Route as DiagnosticsRouteImport } from './routes/diagnostics'
 import { Route as HistoryRouteImport } from './routes/history'
 import { Route as MetersRouteImport } from './routes/meters'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -33,6 +34,11 @@ const AccountRoute = AccountRouteImport.update({
 const ConsumptionRoute = ConsumptionRouteImport.update({
   id: '/consumption',
   path: '/consumption',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiagnosticsRoute = DiagnosticsRouteImport.update({
+  id: '/diagnostics',
+  path: '/diagnostics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HistoryRoute = HistoryRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/consumption': typeof ConsumptionRoute
+  '/diagnostics': typeof DiagnosticsRoute
   '/history': typeof HistoryRoute
   '/meters': typeof MetersRoute
   '/settings': typeof SettingsRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/consumption': typeof ConsumptionRoute
+  '/diagnostics': typeof DiagnosticsRoute
   '/history': typeof HistoryRoute
   '/meters': typeof MetersRoute
   '/settings': typeof SettingsRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
   '/consumption': typeof ConsumptionRoute
+  '/diagnostics': typeof DiagnosticsRoute
   '/history': typeof HistoryRoute
   '/meters': typeof MetersRoute
   '/settings': typeof SettingsRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/consumption'
+    | '/diagnostics'
     | '/history'
     | '/meters'
     | '/settings'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/consumption'
+    | '/diagnostics'
     | '/history'
     | '/meters'
     | '/settings'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account'
     | '/consumption'
+    | '/diagnostics'
     | '/history'
     | '/meters'
     | '/settings'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
   ConsumptionRoute: typeof ConsumptionRoute
+  DiagnosticsRoute: typeof DiagnosticsRoute
   HistoryRoute: typeof HistoryRoute
   MetersRoute: typeof MetersRoute
   SettingsRoute: typeof SettingsRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/consumption'
       fullPath: '/consumption'
       preLoaderRoute: typeof ConsumptionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diagnostics': {
+      id: '/diagnostics'
+      path: '/diagnostics'
+      fullPath: '/diagnostics'
+      preLoaderRoute: typeof DiagnosticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/history': {
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
   ConsumptionRoute: ConsumptionRoute,
+  DiagnosticsRoute: DiagnosticsRoute,
   HistoryRoute: HistoryRoute,
   MetersRoute: MetersRoute,
   SettingsRoute: SettingsRoute,

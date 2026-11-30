@@ -111,6 +111,8 @@ export class NescoClient {
    * The cookie jar automatically stores the XSRF-TOKEN cookie.
    */
   private async getCsrfToken(): Promise<string> {
+    console.log('[NescoClient] 🌐 Fetching CSRF token from:', PORTAL_URL)
+    
     const res = await this.fetch(PORTAL_URL, {
       headers: {
         'User-Agent':
@@ -123,23 +125,39 @@ export class NescoClient {
       redirect: 'follow',
     })
 
+    console.log('[NescoClient] 📡 Response status:', res.status, res.statusText)
+    console.log('[NescoClient] 📋 Response headers:', Object.fromEntries(res.headers))
+
     if (!res.ok) {
+      // Log more details about the error
+      let errorBody = ''
+      try {
+        errorBody = await res.text()
+        console.error('[NescoClient] ❌ Error response body:', errorBody.substring(0, 500))
+      } catch {
+        console.error('[NescoClient] ❌ Could not read error body')
+      }
+      
       throw new UpstreamPortalError(
-        `GET ${PORTAL_URL} returned HTTP ${res.status}`,
+        `GET ${PORTAL_URL} returned HTTP ${res.status}: ${res.statusText}`,
       )
     }
 
     const html = await res.text()
+    console.log('[NescoClient] 📄 Response length:', html.length, 'bytes')
+    
     const csrf =
       html.match(/name="csrf-token"[^>]*content="([^"]+)"/)?.[1] ??
       html.match(/content="([^"]+)"[^>]*name="csrf-token"/)?.[1]
 
     if (!csrf) {
+      console.error('[NescoClient] ❌ CSRF token not found. HTML preview:', html.substring(0, 500))
       throw new ParseError(
         'Could not find CSRF token in portal page. The portal HTML may have changed.',
       )
     }
 
+    console.log('[NescoClient] ✅ CSRF token extracted successfully')
     return csrf
   }
 
